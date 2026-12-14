@@ -1,7 +1,7 @@
 # Partners, shown with the scientific advisors on the Team page and the homepage.
 # Each partner appears only in the form they agreed to, so the two lists are separate:
 #
-#   people        one card each, text only. Alphabetical by surname.
+#   people        one card each, no logo. Alphabetical by surname.
 #                 Optional: `url` (makes the card a link) and `photo` (a file in assets/team/,
 #                 shown on the Team page; without one that card shows `initials`).
 #   institutions  the logo row. An institution belongs here only if it has agreed to
@@ -15,10 +15,12 @@ people:
   - name: Professor Davey Jones
     initials: DJ
     institution: Bangor University
-    url: https://research.bangor.ac.uk/en/persons/davey-jones/
+    url: https://www.bangor.ac.uk/staff/sens/david-jones-008496/en
+    photo: DaveyJones.jpg
   - name: Dr. Joshua Levy
     initials: JL
     institution: Scripps Research
+    photo: JoshuaLevy.jpg
   - name: Dr. Adrian Lison
     initials: AL
     institution: ETH Zurich
