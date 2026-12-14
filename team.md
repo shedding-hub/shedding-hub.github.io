@@ -119,26 +119,46 @@ title: Team - Shedding Hub
 <hr class="lod-rule">
 {% endif %}
 
-<!-- Advisors -->
+<!-- Advisors and partners -->
 <section class="section">
   <div class="container is-max-desktop">
-    <span class="eyebrow">Advisors</span>
-    <h2 class="title is-3 mb-2">Scientific advisors</h2>
-    <p class="subtitle is-6 mb-5">Guidance on the science the repository has to serve.</p>
-    <div class="alumni-grid">
+    <span class="eyebrow">Community</span>
+    <h2 class="title is-3 mb-2">Advisors and partners</h2>
+    <p class="subtitle is-6 mb-5">
+      Scientific guidance, and the researchers and institutions working with us.
+    </p>
+    <div class="alumni-grid affiliate-grid">
       {% for advisor in site.data.advisors %}
-      <div class="alumnus">
+      <a class="alumnus" href="{{ advisor.url }}" target="_blank" rel="noopener">
         <img class="alumnus-photo" src="/assets/team/{{ advisor.key }}.jpg" alt="" loading="lazy">
         <div>
           <p class="alumnus-name">{{ advisor.name }}</p>
-          <p class="alumnus-role is-data">{{ advisor.institution }}</p>
-          <a class="alumnus-link" href="{{ advisor.url }}" target="_blank" rel="noopener">
-            <span class="icon"><i class="fa-solid fa-building-columns"></i></span>Profile
-          </a>
+          <p class="affiliate-kind is-data">Scientific advisor</p>
+          <p class="affiliate-institution">{{ advisor.institution }}</p>
         </div>
-      </div>
+      </a>
+      {% endfor %}
+      {% for partner in site.data.partners.people %}
+      {% if partner.url %}
+      <a class="alumnus" href="{{ partner.url }}" target="_blank" rel="noopener">
+      {% else %}
+      <div class="alumnus">
+      {% endif %}
+        {% if partner.photo %}
+        <img class="alumnus-photo" src="/assets/team/{{ partner.photo }}" alt="" loading="lazy">
+        {% else %}
+        <span class="alumnus-photo person-initials" aria-hidden="true">{{ partner.initials }}</span>
+        {% endif %}
+        <div>
+          <p class="alumnus-name">{{ partner.name }}</p>
+          <p class="affiliate-kind is-data">Partner</p>
+          <p class="affiliate-institution">{{ partner.institution }}</p>
+        </div>
+      {% if partner.url %}</a>{% else %}</div>{% endif %}
       {% endfor %}
     </div>
+
+    {% include partner-institutions.html %}
   </div>
 </section>
 
@@ -231,7 +251,7 @@ title: Team - Shedding Hub
   }
 }
 
-/* Alumni and advisors: compact, several to a row. */
+/* Alumni, advisors and partners: compact, several to a row. */
 .alumni-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
@@ -267,6 +287,38 @@ title: Team - Shedding Hub
   font-size: 0.7rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
+  color: var(--text-light);
+  margin-top: 0.2rem;
+}
+
+/* Advisors and partners share one grid, so each card says which it is. Every row
+   takes the height of the tallest card, whatever each one happens to hold. */
+.affiliate-grid {
+  grid-auto-rows: 1fr;
+}
+
+/* A card with a profile page is itself the link, as on the homepage. */
+a.alumnus {
+  color: inherit;
+  transition: border-color 0.2s ease;
+}
+
+a.alumnus:hover,
+a.alumnus:focus-visible {
+  border-color: var(--primary-color);
+}
+
+.affiliate-kind {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--primary-color);
+  margin-top: 0.2rem;
+}
+
+.affiliate-institution {
+  font-size: 0.8rem;
+  line-height: 1.4;
   color: var(--text-light);
   margin-top: 0.2rem;
 }

@@ -1,0 +1,34 @@
+# Partners, shown with the scientific advisors on the Team page and the homepage.
+# Each partner appears only in the form they agreed to, so the two lists are separate:
+#
+#   people        one card each, text only. Alphabetical by surname.
+#                 Optional: `url` (makes the card a link) and `photo` (a file in assets/team/;
+#                 without one the card shows `initials`).
+#   institutions  the logo row. An institution belongs here only if it has agreed to
+#                 its logo being shown. Naming a person above does not imply that.
+#                 Alphabetical by name.
+people:
+  - name: Professor Nicholas Grassly
+    initials: NG
+    institution: Vaccine Epidemiology Research Group, Imperial College London
+    url: https://profiles.imperial.ac.uk/n.grassly
+  - name: Professor Davey Jones
+    initials: DJ
+    institution: Bangor University
+    url: https://research.bangor.ac.uk/en/persons/davey-jones/
+  - name: Dr. Joshua Levy
+    initials: JL
+    institution: Scripps Research
+  - name: Dr. Adrian Lison
+    initials: AL
+    institution: ETH Zurich
+  - name: Dr. Matthew Wade
+    initials: MW
+    institution: UK Health Security Agency
+institutions:
+  - name: Bangor University
+    logo: bangor-university.png
+    url: https://www.bangor.ac.uk/
+  - name: Scripps Research
+    logo: scripps-research.svg
+    url: https://www.scripps.edu/

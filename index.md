@@ -360,7 +360,7 @@ title: Shedding Hub
     <div class="carousel-head">
       <div>
         <span class="eyebrow">People</span>
-        <h2 class="title is-3">Leadership</h2>
+        <h2 class="title is-3">Leadership, advisors and partners</h2>
       </div>
       <div class="carousel-controls">
         <button type="button" class="carousel-button" id="people-prev" aria-label="Show previous people">
@@ -372,7 +372,7 @@ title: Shedding Hub
       </div>
     </div>
 
-    <ul class="people-track" id="people-track" tabindex="0" aria-label="Project leadership and scientific advisors">
+    <ul class="people-track" id="people-track" tabindex="0" aria-label="Project leadership, scientific advisors and partners">
       {%- comment -%}
         Built like the advisor cards below: the same markup, and an outward link
         to the person's own profile rather than back into this site. Falls back
@@ -401,7 +401,23 @@ title: Shedding Hub
         </a>
       </li>
       {% endfor %}
+      {% for partner in site.data.partners.people %}
+      <li class="person-card">
+        {% if partner.url %}<a href="{{ partner.url }}" target="_blank" rel="noopener">{% endif %}
+          {% if partner.photo %}
+          <img class="person-photo" src="/assets/team/{{ partner.photo }}" alt="" loading="lazy">
+          {% else %}
+          <span class="person-photo person-initials" aria-hidden="true">{{ partner.initials }}</span>
+          {% endif %}
+          <p class="person-name">{{ partner.name }}</p>
+          <p class="person-role">Partner</p>
+          <p class="person-affil">{{ partner.institution }}</p>
+        {% if partner.url %}</a>{% endif %}
+      </li>
+      {% endfor %}
     </ul>
+
+    {% include partner-institutions.html %}
 
     <p class="mt-5">
       <a href="/team.html">Meet the full team, including our students and curators &rarr;</a>

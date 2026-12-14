@@ -1,0 +1,92 @@
+{%- comment -%}
+  Logo row shared by the homepage and the Team page. Only institutions listed in
+  _data/partners.yaml appear, and each is there because it agreed to its logo
+  being shown. The panels stay white in both themes: the artwork is used as
+  supplied, and its lettering is black.
+{%- endcomment -%}
+{% if site.data.partners.institutions.size > 0 %}
+<div class="partner-institutions">
+  <h3 class="title is-5 mb-4">Partner institutions</h3>
+  <ul class="partner-logos">
+    {% for institution in site.data.partners.institutions %}
+    <li>
+      <a class="partner-logo" href="{{ institution.url }}" target="_blank" rel="noopener">
+        <img src="/assets/logo/partners/{{ institution.logo }}" alt="{{ institution.name }}" loading="lazy">
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+<p class="partner-note">
+  Listing reflects active collaboration and does not imply endorsement of Shedding Hub
+  or any product.
+</p>
+
+<style>
+/* Stands in for a photo. The page's own photo class sets the size; the element
+   selector keeps this ahead of that class's `display`. */
+span.person-initials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-tertiary);
+  color: var(--text-secondary);
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.partner-institutions {
+  margin-top: 2.5rem;
+}
+
+.partner-logos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.partner-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 15rem;
+  height: 8.5rem;
+  padding: 1.25rem 1.5rem;
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  transition: border-color 0.2s ease;
+}
+
+.partner-logo:hover {
+  border-color: var(--primary-color);
+}
+
+.partner-logo img {
+  display: block;
+  width: 100%;
+  max-width: 12rem;
+  height: 100%;
+  object-fit: contain;
+}
+
+.partner-note {
+  margin-top: 1rem;
+  font-size: 0.78rem;
+  color: var(--text-light);
+}
+
+@media screen and (max-width: 640px) {
+  .partner-logos li {
+    flex: 1 1 100%;
+  }
+
+  .partner-logo {
+    width: 100%;
+  }
+}
+</style>
