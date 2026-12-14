@@ -2,7 +2,7 @@
 # Each partner appears only in the form they agreed to, so the two lists are separate:
 #
 #   people        one card each, text only. Alphabetical by surname.
-#                 Optional: `url` (adds the link) and `photo` (a file in assets/team/;
+#                 Optional: `url` (makes the card a link) and `photo` (a file in assets/team/;
 #                 without one the card shows `initials`).
 #   institutions  the logo row. An institution belongs here only if it has agreed to
 #                 its logo being shown. Naming a person above does not imply that.

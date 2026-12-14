@@ -129,20 +129,21 @@ title: Team - Shedding Hub
     </p>
     <div class="alumni-grid affiliate-grid">
       {% for advisor in site.data.advisors %}
-      <div class="alumnus">
+      <a class="alumnus" href="{{ advisor.url }}" target="_blank" rel="noopener">
         <img class="alumnus-photo" src="/assets/team/{{ advisor.key }}.jpg" alt="" loading="lazy">
         <div>
           <p class="alumnus-name">{{ advisor.name }}</p>
           <p class="affiliate-kind is-data">Scientific advisor</p>
           <p class="affiliate-institution">{{ advisor.institution }}</p>
-          <a class="alumnus-link" href="{{ advisor.url }}" target="_blank" rel="noopener">
-            <span class="icon"><i class="fa-solid fa-building-columns"></i></span>Profile
-          </a>
         </div>
-      </div>
+      </a>
       {% endfor %}
       {% for partner in site.data.partners.people %}
+      {% if partner.url %}
+      <a class="alumnus" href="{{ partner.url }}" target="_blank" rel="noopener">
+      {% else %}
       <div class="alumnus">
+      {% endif %}
         {% if partner.photo %}
         <img class="alumnus-photo" src="/assets/team/{{ partner.photo }}" alt="" loading="lazy">
         {% else %}
@@ -152,13 +153,8 @@ title: Team - Shedding Hub
           <p class="alumnus-name">{{ partner.name }}</p>
           <p class="affiliate-kind is-data">Partner</p>
           <p class="affiliate-institution">{{ partner.institution }}</p>
-          {% if partner.url %}
-          <a class="alumnus-link" href="{{ partner.url }}" target="_blank" rel="noopener">
-            <span class="icon"><i class="fa-solid fa-building-columns"></i></span>Profile
-          </a>
-          {% endif %}
         </div>
-      </div>
+      {% if partner.url %}</a>{% else %}</div>{% endif %}
       {% endfor %}
     </div>
 
@@ -299,6 +295,17 @@ title: Team - Shedding Hub
    takes the height of the tallest card, whatever each one happens to hold. */
 .affiliate-grid {
   grid-auto-rows: 1fr;
+}
+
+/* A card with a profile page is itself the link, as on the homepage. */
+a.alumnus {
+  color: inherit;
+  transition: border-color 0.2s ease;
+}
+
+a.alumnus:hover,
+a.alumnus:focus-visible {
+  border-color: var(--primary-color);
 }
 
 .affiliate-kind {
