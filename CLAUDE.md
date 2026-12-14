@@ -66,7 +66,7 @@ The workflow triggers on:
 ### Site Structure
 
 - `index.md`: Homepage. Every catalog figure it shows (studies, participants, measurements, pathogens, specimen types) is computed in Liquid from `site.datasets` at build time, so pushing datasets updates the page with no edits.
-- `team.md`: Team member profiles pulled from `_data/team.yaml`
+- `team.md`: Team member profiles pulled from `_data/team.yaml`, followed by "Advisors and partners"
 - `model.md`: Shedding models and tutorials (Bayesian workflows, time-course modeling)
 - `datasets.html`: The catalog. Cards are rendered for every dataset and then filtered and paginated **in the browser** (`DatasetsFilter` in the default layout, 24 per page). Pagination is deliberately not server-side: the search and biomarker/specimen filters must cover every dataset, not just the page being viewed. Any filter change resets to page one, since a narrower result set can have fewer pages than the one on screen.
 - `fits.html`: One row per fitted analyte, from `_data/shedding_catalog.yaml`, with client-side filtering and column sorting.
@@ -110,6 +110,19 @@ appears, the filter turns on by itself and defaults to concentration — a Ct pe
 a concentration peak share the Peak column but not its meaning, so they must never be
 mixed without the reader asking. The Ct rows read their peak from `peak_cycles`
 rather than `peak_log10`.
+
+### Advisors and Partners
+
+The Team page and the homepage carousel both list scientific advisors
+(`_data/advisors.yaml`) and partners (`_data/partners.yaml`), each card labelled with
+which it is. They are different roles, so keep the two labels apart.
+
+`partners.yaml` holds two separate lists. `people` are text cards; `institutions` feed
+the logo row in `_includes/partner-institutions.html`, which both pages include. Every
+partner is shown only in the form they approved, so naming somebody under `people` is
+not permission to add their institution's logo. Logos live in `assets/logo/partners/`,
+are used as supplied, and sit on a white panel in both themes. Keep the line under the
+logos saying that a listing is not an endorsement.
 
 ### Homepage Hero
 
