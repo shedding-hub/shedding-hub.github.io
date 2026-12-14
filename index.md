@@ -357,34 +357,21 @@ title: Shedding Hub
 <!-- Leadership -->
 <section class="section">
   <div class="container is-max-desktop">
-    <div class="carousel-head">
-      <div>
-        <span class="eyebrow">People</span>
-        <h2 class="title is-3">Leadership, advisors and partners</h2>
-      </div>
-      <div class="carousel-controls">
-        <button type="button" class="carousel-button" id="people-prev" aria-label="Show previous people">
-          <span class="icon"><i class="fa-solid fa-arrow-left"></i></span>
-        </button>
-        <button type="button" class="carousel-button" id="people-next" aria-label="Show next people">
-          <span class="icon"><i class="fa-solid fa-arrow-right"></i></span>
-        </button>
-      </div>
-    </div>
+    <span class="eyebrow">People</span>
+    <h2 class="title is-3 mb-5">Leadership, advisors and partners</h2>
 
-    <ul class="people-track" id="people-track" tabindex="0" aria-label="Project leadership, scientific advisors and partners">
+    <ul class="people-grid">
       {%- comment -%}
-        Built like the advisor cards below: the same markup, and an outward link
-        to the person's own profile rather than back into this site. Falls back
-        to the personal site for anyone without an institutional page.
+        Names only, so everybody is in view at once; photos are on the Team page.
+        A card with a profile page is itself the link. Founders fall back to the
+        personal site when there is no institutional page.
       {%- endcomment -%}
       {% assign founder_keys = "andrew,till" | split: "," %}
       {% for key in founder_keys %}
       {% assign person = site.data.team[key] %}
       {% assign founder_url = person.profile | default: person.website %}
-      <li class="person-card">
-        <a href="{{ founder_url }}" target="_blank" rel="noopener">
-          <img class="person-photo" src="/assets/team/{{ key }}.jpg" alt="" loading="lazy">
+      <li>
+        <a class="person-card" href="{{ founder_url }}" target="_blank" rel="noopener">
           <p class="person-name">Dr. {{ person.first }} {{ person.last }}</p>
           <p class="person-role">Co-founder</p>
           <p class="person-affil">{{ person.institution }}</p>
@@ -392,9 +379,8 @@ title: Shedding Hub
       </li>
       {% endfor %}
       {% for advisor in site.data.advisors %}
-      <li class="person-card">
-        <a href="{{ advisor.url }}" target="_blank" rel="noopener">
-          <img class="person-photo" src="/assets/team/{{ advisor.key }}.jpg" alt="" loading="lazy">
+      <li>
+        <a class="person-card" href="{{ advisor.url }}" target="_blank" rel="noopener">
           <p class="person-name">{{ advisor.name }}</p>
           <p class="person-role">Scientific advisor</p>
           <p class="person-affil">{{ advisor.institution }}</p>
@@ -402,17 +388,16 @@ title: Shedding Hub
       </li>
       {% endfor %}
       {% for partner in site.data.partners.people %}
-      <li class="person-card">
-        {% if partner.url %}<a href="{{ partner.url }}" target="_blank" rel="noopener">{% endif %}
-          {% if partner.photo %}
-          <img class="person-photo" src="/assets/team/{{ partner.photo }}" alt="" loading="lazy">
-          {% else %}
-          <span class="person-photo person-initials" aria-hidden="true">{{ partner.initials }}</span>
-          {% endif %}
+      <li>
+        {% if partner.url %}
+        <a class="person-card" href="{{ partner.url }}" target="_blank" rel="noopener">
+        {% else %}
+        <div class="person-card">
+        {% endif %}
           <p class="person-name">{{ partner.name }}</p>
           <p class="person-role">Partner</p>
           <p class="person-affil">{{ partner.institution }}</p>
-        {% if partner.url %}</a>{% endif %}
+        {% if partner.url %}</a>{% else %}</div>{% endif %}
       </li>
       {% endfor %}
     </ul>
@@ -766,94 +751,35 @@ title: Shedding Hub
 }
 
 /* ---------------------------------------------------------------------------
-   People carousel
+   People
    --------------------------------------------------------------------------- */
-.carousel-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
-}
-
-.carousel-head .title {
-  margin-bottom: 0;
-}
-
-.carousel-controls {
-  display: flex;
-  gap: 0.5rem;
-  flex: none;
-}
-
-.carousel-button {
-  width: 2.5rem;
-  height: 2.5rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--border-color);
-  border-radius: 50%;
-  background-color: var(--bg-card);
-  color: var(--text-primary);
-  cursor: pointer;
-  transition: border-color 0.2s ease, color 0.2s ease;
-}
-
-.carousel-button:hover:not(:disabled) {
-  border-color: var(--primary-color);
-  color: var(--primary-color);
-}
-
-.carousel-button:disabled {
-  opacity: 0.35;
-  cursor: default;
-}
-
-.people-track {
+.people-grid {
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: calc((100% - 3rem) / 4);
-  gap: 1rem;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 0.75rem;
   list-style: none;
   margin: 0;
-  padding: 0.25rem;
-  scrollbar-width: none;
-}
-
-.people-track::-webkit-scrollbar {
-  display: none;
+  padding: 0;
 }
 
 .person-card {
-  scroll-snap-align: start;
+  display: block;
+  height: 100%;
+  padding: 0.85rem 1rem;
   background-color: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: 4px;
-  padding: 1.5rem 1rem;
-  text-align: center;
+}
+
+a.person-card {
+  color: inherit;
   transition: border-color 0.2s ease;
 }
 
-.person-card:hover {
+a.person-card:hover,
+a.person-card:focus-visible {
   border-color: var(--primary-color);
-}
-
-.person-card a {
-  color: inherit;
-  display: block;
-}
-
-.person-photo {
-  width: 5.5rem;
-  height: 5.5rem;
-  border-radius: 50%;
-  object-fit: cover;
-  margin: 0 auto 1rem;
-  display: block;
 }
 
 .person-name {
@@ -869,22 +795,26 @@ title: Shedding Hub
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--primary-color);
-  margin-top: 0.35rem;
+  margin-top: 0.2rem;
 }
 
 .person-affil {
   font-size: 0.78rem;
   color: var(--text-light);
-  margin-top: 0.5rem;
+  margin-top: 0.25rem;
   line-height: 1.4;
 }
 
 @media screen and (max-width: 1023px) {
-  .people-track { grid-auto-columns: calc((100% - 1rem) / 2); }
+  .people-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media screen and (max-width: 640px) {
-  .people-track { grid-auto-columns: 78%; }
+  .people-grid { gap: 0.5rem; }
+
+  .person-card { padding: 0.7rem 0.75rem; }
+
+  .person-role { letter-spacing: 0.06em; }
 
   .hero-brand .hero-body {
     padding-top: 3rem;
@@ -906,8 +836,6 @@ title: Shedding Hub
 
   .hero-dot,
   .hero-censored { opacity: 0.55; }
-
-  .people-track { scroll-behavior: auto; }
 
   .news-card:hover { transform: none; }
 }
@@ -957,30 +885,5 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     });
   });
-
-  // People carousel: one viewport of cards per press.
-  const track = document.getElementById('people-track');
-  const prev = document.getElementById('people-prev');
-  const next = document.getElementById('people-next');
-
-  if (track && prev && next) {
-    const syncButtons = function () {
-      const maxScroll = track.scrollWidth - track.clientWidth;
-      prev.disabled = track.scrollLeft < 8;
-      next.disabled = track.scrollLeft >= maxScroll - 8;
-    };
-
-    const page = function (direction) {
-      const card = track.querySelector('.person-card');
-      const step = card ? card.getBoundingClientRect().width + 16 : track.clientWidth;
-      track.scrollBy({ left: direction * step, behavior: 'smooth' });
-    };
-
-    prev.addEventListener('click', function () { page(-1); });
-    next.addEventListener('click', function () { page(1); });
-    track.addEventListener('scroll', syncButtons, { passive: true });
-    window.addEventListener('resize', syncButtons);
-    syncButtons();
-  }
 });
 </script>

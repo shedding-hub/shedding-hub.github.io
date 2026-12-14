@@ -113,9 +113,10 @@ rather than `peak_log10`.
 
 ### Advisors and Partners
 
-The Team page and the homepage carousel both list scientific advisors
-(`_data/advisors.yaml`) and partners (`_data/partners.yaml`), each card labelled with
-which it is. They are different roles, so keep the two labels apart.
+The Team page and the homepage both list scientific advisors (`_data/advisors.yaml`)
+and partners (`_data/partners.yaml`), each card labelled with which it is. They are
+different roles, so keep the two labels apart. Photos and initials appear on the Team
+page only; the homepage grid is names alone, so that everybody is in view at once.
 
 `partners.yaml` holds two separate lists. `people` are text cards; `institutions` feed
 the logo row in `_includes/partner-institutions.html`, which both pages include. Every
