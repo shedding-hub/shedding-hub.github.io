@@ -25,6 +25,8 @@ people:
   - name: Dr. Adrian Lison
     initials: AL
     institution: ETH Zurich
+    url: https://bsse.ethz.ch/cevo/the-group/people/person-detail.adrian-lison.html
+    photo: AdrianLison.jpg
   - name: Dr. Matthew Wade
     initials: MW
     institution: UK Health Security Agency
@@ -32,6 +34,9 @@ institutions:
   - name: Bangor University
     logo: bangor-university.png
     url: https://www.bangor.ac.uk/
+  - name: Imperial College London
+    logo: imperial-college-london.png
+    url: https://www.imperial.ac.uk/
   - name: Scripps Research
     logo: scripps-research.svg
     url: https://www.scripps.edu/
